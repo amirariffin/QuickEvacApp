@@ -1,0 +1,38 @@
+{
+  "rules": {
+    "users": {
+      ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'admin'",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        "role": { ".validate": "data.exists() && newData.val() === data.val()" }
+      }
+    },
+    "areas": {
+      ".read": "auth != null",
+      ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'admin'"
+    },
+    "alerts": {
+      ".read": "auth != null",
+      ".indexOn": ["time"],
+      ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'admin'"
+    },
+    "reports": {
+      ".read": "auth != null",
+      ".indexOn": ["uid"],
+      "$id": {
+        ".write": "auth != null && (data.exists() ? data.child('uid').val() === auth.uid : newData.child('uid').val() === auth.uid)",
+        ".validate": "newData.child('uid').val() === auth.uid"
+      }
+    },
+    "checkins": {
+      ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || (query.orderByChild === 'uid' && query.equalTo === auth.uid))",
+      ".indexOn": ["uid"],
+      "$id": { ".write": "auth != null && !data.exists() && newData.child('uid').val() === auth.uid" }
+    },
+    "sos": {
+      ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'admin'",
+      "$id": { ".write": "auth != null && !data.exists() && newData.child('uid').val() === auth.uid" }
+    }
+  }
+}

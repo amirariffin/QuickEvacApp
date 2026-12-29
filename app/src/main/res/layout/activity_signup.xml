@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" style="@style/Screen">
+    <include layout="@layout/header"/>
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout style="@style/Body"><TextView style="@style/Label" android:text="Full name"/><EditText android:id="@+id/name" style="@style/Field" android:hint="Your name" android:inputType="textPersonName"/><TextView style="@style/Label" android:text="Email"/><EditText android:id="@+id/email" style="@style/Field" android:hint="name@example.com" android:inputType="textEmailAddress"/><TextView style="@style/Label" android:text="Phone number"/><EditText android:id="@+id/phone" style="@style/Field" android:hint="01X-XXXXXXX" android:inputType="phone"/><TextView style="@style/Label" android:text="Password"/><EditText android:id="@+id/password" style="@style/Field" android:hint="At least 8 characters" android:inputType="textPassword"/><TextView style="@style/Label" android:text="Confirm password"/><EditText android:id="@+id/confirm" style="@style/Field" android:hint="Type it again" android:inputType="textPassword"/><Button android:id="@+id/signup" style="@style/Btn" android:text="Sign up"/></LinearLayout>
+    </ScrollView>
+    
+</LinearLayout>

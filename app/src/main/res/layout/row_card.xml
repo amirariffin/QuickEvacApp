@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" style="@style/Card" android:layout_marginTop="0dp">
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+        <TextView android:id="@+id/rowTitle" style="@style/CardTitle"/>
+        <TextView android:id="@+id/rowSub" style="@style/CardSub"/>
+    </LinearLayout>
+    <TextView android:id="@+id/rowBadge" style="@style/Badge"/>
+</LinearLayout>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" style="@style/Screen">
+    <include layout="@layout/header"/>
+    <TextView android:id="@+id/offline" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingLeft="20dp" android:paddingRight="20dp" android:paddingTop="8dp" android:paddingBottom="8dp" android:background="#FCEBC4" android:textColor="#6E4B00" android:textStyle="bold" android:textSize="13sp" android:text="No internet connection. Showing saved data." android:visibility="gone"/>
+    <TextView android:id="@+id/weather" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingLeft="20dp" android:paddingRight="20dp" android:paddingTop="10dp" android:paddingBottom="10dp" android:background="#DCE6F7" android:textColor="#1D3F7A" android:textStyle="bold" android:textSize="13sp" android:text="Weather: loading…"/>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="5">
+        <fragment android:id="@+id/map" android:name="com.google.android.gms.maps.SupportMapFragment" android:layout_width="match_parent" android:layout_height="match_parent"/>
+        <Button android:id="@+id/sos" style="@style/Btn" android:layout_width="68dp" android:layout_height="68dp" android:layout_gravity="bottom|end" android:layout_margin="14dp" android:padding="0dp" app:backgroundTint="@color/red" android:textColor="@android:color/white" app:cornerRadius="34dp" android:text="SOS"/>
+    </FrameLayout>
+    <LinearLayout style="@style/Body" android:paddingBottom="0dp">
+        <TextView style="@style/CardTitle" android:text="Nearest assembly areas" android:textSize="17sp" android:layout_marginBottom="8dp"/>
+        <EditText android:id="@+id/search" style="@style/Field" android:hint="Search assembly areas" android:inputType="text" android:minHeight="42dp"/>
+    </LinearLayout>
+    <ListView android:id="@+id/list" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="4" android:divider="@android:color/transparent" android:dividerHeight="10dp" android:listSelector="@android:color/transparent" android:paddingLeft="20dp" android:paddingRight="20dp" android:paddingTop="12dp" android:paddingBottom="8dp" android:clipToPadding="false"/>
+    <include layout="@layout/nav"/>
+</LinearLayout>

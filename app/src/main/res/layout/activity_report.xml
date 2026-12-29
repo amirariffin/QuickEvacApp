@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" style="@style/Screen">
+    <include layout="@layout/header"/>
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout style="@style/Body"><TextView style="@style/Label" android:text="Hazard type"/>
+    <Spinner android:id="@+id/type" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:background="@drawable/bg_input"/>
+    <TextView style="@style/Label" android:text="Description"/><EditText android:id="@+id/description" style="@style/Field" android:hint="What do you see?" android:inputType="textMultiLine"/>
+    <LinearLayout style="@style/Card">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView style="@style/CardTitle" android:text="Location"/>
+            <TextView android:id="@+id/location" style="@style/CardSub" android:text="Finding…"/>
+        </LinearLayout>
+        <TextView style="@style/Badge" android:text="GPS"/>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+        <TextView android:id="@+id/photo" android:layout_width="0dp" android:layout_height="96dp" android:layout_weight="1" android:background="@drawable/bg_tile" android:gravity="center" android:padding="8dp" android:textStyle="bold" android:textSize="15sp" android:text="Take a photo"/>
+        <View android:layout_width="10dp" android:layout_height="1dp"/>
+        <TextView android:id="@+id/record" android:layout_width="0dp" android:layout_height="96dp" android:layout_weight="1" android:background="@drawable/bg_tile" android:gravity="center" android:padding="8dp" android:textStyle="bold" android:textSize="15sp" android:text="Record voice note"/>
+    </LinearLayout>
+    <ImageView android:id="@+id/preview" android:layout_width="match_parent" android:layout_height="wrap_content" android:adjustViewBounds="true" android:maxHeight="160dp" android:layout_marginTop="8dp" android:contentDescription="Hazard photo"/>
+    <Button android:id="@+id/play" style="@style/BtnLine" android:text="Play voice note" android:visibility="gone"/>
+    <Button android:id="@+id/submit" style="@style/Btn" android:text="Submit report"/></LinearLayout>
+    </ScrollView>
+    <include layout="@layout/nav"/>
+</LinearLayout>

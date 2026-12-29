@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" style="@style/Screen">
+    <include layout="@layout/header"/>
+    <ListView android:id="@+id/list" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:divider="@android:color/transparent" android:dividerHeight="10dp" android:listSelector="@android:color/transparent" android:paddingLeft="20dp" android:paddingRight="20dp" android:paddingTop="12dp" android:paddingBottom="8dp" android:clipToPadding="false"/>
+    <LinearLayout style="@style/Body" android:paddingTop="0dp" android:paddingBottom="10dp">
+        <Button android:id="@+id/action1" style="@style/Btn" android:text="" android:visibility="gone"/>
+        <Button android:id="@+id/action2" style="@style/BtnLine" android:text="" android:visibility="gone"/>
+        <Button android:id="@+id/action3" style="@style/BtnLine" android:text="" android:visibility="gone"/>
+    </LinearLayout>
+    <include android:id="@+id/navBar" android:layout_width="match_parent" android:layout_height="wrap_content" layout="@layout/nav" android:visibility="gone"/>
+</LinearLayout>

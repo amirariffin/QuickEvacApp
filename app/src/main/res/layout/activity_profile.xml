@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" style="@style/Screen">
+    <include layout="@layout/header"/>
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout style="@style/Body"><LinearLayout android:id="@+id/me" style="@style/Card">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/meTitle" style="@style/CardTitle" android:text="Your name"/>
+            <TextView android:id="@+id/meText" style="@style/CardSub" android:text=""/>
+        </LinearLayout><TextView style="@style/Badge" android:id="@+id/meBadge" android:text="Edit"/>
+    </LinearLayout><LinearLayout android:id="@+id/contact" style="@style/Card">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/contactTitle" style="@style/CardTitle" android:text="Emergency contact"/>
+            <TextView android:id="@+id/contactText" style="@style/CardSub" android:text="Not set"/>
+        </LinearLayout><TextView style="@style/Badge" android:id="@+id/contactBadge" android:text="Edit"/>
+    </LinearLayout><LinearLayout android:id="@+id/reports" style="@style/Card">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/reportsTitle" style="@style/CardTitle" android:text="My hazard reports"/>
+            <TextView style="@style/CardSub" android:text="View, edit or delete your reports"/>
+        </LinearLayout>
+    </LinearLayout><LinearLayout android:id="@+id/history" style="@style/Card">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/historyTitle" style="@style/CardTitle" android:text="Check-in history"/>
+            <TextView style="@style/CardSub" android:text="Past arrivals at assembly areas"/>
+        </LinearLayout>
+    </LinearLayout><LinearLayout android:id="@+id/notifications" style="@style/Card">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/notificationsTitle" style="@style/CardTitle" android:text="Notifications"/>
+            <TextView android:id="@+id/notificationsText" style="@style/CardSub" android:text="Emergency alerts"/>
+        </LinearLayout><TextView style="@style/Badge" android:id="@+id/notificationsBadge" android:text="On"/>
+    </LinearLayout><LinearLayout android:id="@+id/shake" style="@style/Card">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/shakeTitle" style="@style/CardTitle" android:text="Shake for SOS"/>
+            <TextView style="@style/CardSub" android:text="Shake the phone on the map screen"/>
+        </LinearLayout><TextView style="@style/Badge" android:id="@+id/shakeBadge" android:text="On"/>
+    </LinearLayout><LinearLayout android:id="@+id/offline" style="@style/Card">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/offlineTitle" style="@style/CardTitle" android:text="Offline data"/>
+            <TextView style="@style/CardSub" android:text="Assembly areas saved on phone"/>
+        </LinearLayout><TextView style="@style/Badge" android:id="@+id/offlineBadge" android:text="Saved"/>
+    </LinearLayout><LinearLayout android:id="@+id/admin" style="@style/Card" android:visibility="gone">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/adminTitle" style="@style/CardTitle" android:text="Admin panel"/>
+            <TextView style="@style/CardSub" android:text="Areas, QR codes, check-ins, SOS"/>
+        </LinearLayout>
+    </LinearLayout><Button android:id="@+id/logout" style="@style/BtnLine" android:text="Log out"/></LinearLayout>
+    </ScrollView>
+    <include layout="@layout/nav"/>
+</LinearLayout>

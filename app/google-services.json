@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "974938895222",
+    "firebase_url": "https://quickevac-25f90-default-rtdb.firebaseio.com",
+    "project_id": "quickevac-25f90",
+    "storage_bucket": "quickevac-25f90.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:974938895222:android:fb27286eab0c70f94d0057",
+        "android_client_info": {
+          "package_name": "com.example.quickevac"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCQHi_q7zS94opZ-Q4xRs2XPy6BC4qxE4A"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
