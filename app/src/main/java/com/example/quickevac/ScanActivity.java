@@ -90,8 +90,16 @@ public class ScanActivity extends BaseActivity {
             Models.Area area = snapshot.getValue(Models.Area.class);
             if (area == null) {
                 retry("Assembly area not found");
+            } else if (!area.open) {
+                retry(area.name + " is closed. Go to another assembly area.");
             } else {
-                checkIn(area);
+                db("arrivals").child(area.id).get().addOnCompleteListener(task -> {
+                    if (task.isSuccessful() && isFull(area, task.getResult())) {
+                        retry(area.name + " is full. Go to another assembly area.");
+                    } else {
+                        checkIn(area);
+                    }
+                });
             }
         }).addOnFailureListener(e -> retry(e.getMessage()));
     }
@@ -105,6 +113,9 @@ public class ScanActivity extends BaseActivity {
             checkin.areaName = area.name;
             checkin.time = System.currentTimeMillis();
             db("checkins").push().setValue(checkin).addOnFailureListener(e -> toast(e.getMessage()));
+            // One entry per person, so scanning twice still counts as 1
+            db("arrivals").child(area.id).child(uid()).setValue(checkin.time)
+                    .addOnFailureListener(e -> toast("Head count not updated: " + e.getMessage()));
             scanned = true;
             camera.pause();
             bar("Checked in", "", false);

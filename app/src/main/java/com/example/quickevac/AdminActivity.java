@@ -1,6 +1,9 @@
 package com.example.quickevac;
 
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
 import android.graphics.Bitmap;
+import android.net.Uri;
 import android.os.Bundle;
 import android.text.InputType;
 import android.widget.CheckBox;
@@ -53,13 +56,44 @@ public class AdminActivity extends ListActivity {
     }
 
     private void showSos() {
-        header("SOS calls", "Newest first");
+        header("SOS calls", "Newest first. Tap to call or open the map.");
         list.setOnItemClickListener(null);
         list.setOnItemLongClickListener(null);
-        watch(db("sos"), () -> {}, child -> {
+        List<Models.Sos> calls = new ArrayList<>();
+        watch(db("sos"), calls::clear, child -> {
             Models.Sos s = child.getValue(Models.Sos.class);
+            calls.add(s);
             adapter.add(CardAdapter.row(s.userName + " · " + s.phone, s.lat + ", " + s.lng + "\n" + when(s.time), "SOS"));
         });
+        list.setOnItemClickListener((p, v, position, id) -> respond(calls.get(position)));
+    }
+
+    private void respond(Models.Sos s) {
+        boolean hasPhone = s.phone != null && !s.phone.isEmpty();
+        boolean hasPlace = s.lat != 0 || s.lng != 0;
+        AlertDialog.Builder dialog = new AlertDialog.Builder(this)
+                .setTitle(s.userName)
+                .setMessage((hasPhone ? "Phone: " + s.phone : "No phone number saved")
+                        + "\n" + (hasPlace ? "Location: " + s.lat + ", " + s.lng : "Location not available")
+                        + "\nSent: " + when(s.time))
+                .setNegativeButton("Close", null);
+        if (hasPhone) {
+            // Opens the dialer with the number filled in; no call permission needed
+            dialog.setPositiveButton("Call", (d, w) -> open(new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + Uri.encode(s.phone)))));
+        }
+        if (hasPlace) {
+            dialog.setNeutralButton("Open map", (d, w) -> open(new Intent(Intent.ACTION_VIEW,
+                    Uri.parse("https://maps.google.com/?q=" + s.lat + "," + s.lng))));
+        }
+        dialog.show();
+    }
+
+    private void open(Intent intent) {
+        try {
+            startActivity(intent);
+        } catch (ActivityNotFoundException e) {
+            toast("No app on this phone can open this");
+        }
     }
 
     /** New areas start at the phone's current position. */

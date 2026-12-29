@@ -46,6 +46,9 @@ public class MainActivity extends BaseActivity implements SensorEventListener {
     private final List<Models.Report> reports = new ArrayList<>();
     private final Set<String> warned = new HashSet<>();
     private CardAdapter adapter;
+    private DataSnapshot arrivals;
+    private DatabaseReference arrivalsRef;
+    private ValueEventListener arrivalsListener;
     private GoogleMap map;
     private Location here;
     private SensorManager sensors;
@@ -67,8 +70,14 @@ public class MainActivity extends BaseActivity implements SensorEventListener {
         ListView list = findViewById(R.id.list);
         adapter = new CardAdapter(this);
         list.setAdapter(adapter);
-        list.setOnItemClickListener((p, v, position, id) -> startActivity(
-                new Intent(this, AreaDetailActivity.class).putExtra("areaId", shown.get(position).id)));
+        list.setOnItemClickListener((p, v, position, id) -> {
+            Models.Area area = shown.get(position);
+            if (full(area)) {
+                toast(area.name + " is full. Choose another area.");
+                return;
+            }
+            startActivity(new Intent(this, AreaDetailActivity.class).putExtra("areaId", area.id));
+        });
 
         ((EditText) findViewById(R.id.search)).addTextChangedListener(new TextWatcher() {
             public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
@@ -101,6 +110,13 @@ public class MainActivity extends BaseActivity implements SensorEventListener {
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 areas.clear();
                 for (DataSnapshot child : snapshot.getChildren()) areas.add(child.getValue(Models.Area.class));
+                refresh();
+            }
+        });
+        arrivalsRef = db("arrivals");
+        arrivalsListener = arrivalsRef.addValueEventListener(new Listener() {
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                arrivals = snapshot;
                 refresh();
             }
         });
@@ -162,26 +178,35 @@ public class MainActivity extends BaseActivity implements SensorEventListener {
         return result[0];
     }
 
-    /** Redraws the markers and the list, nearest first. */
+    private boolean full(Models.Area area) {
+        return arrivals != null && isFull(area, arrivals.child(area.id));
+    }
+
+    /** Redraws the markers and the list, nearest first. Closed areas are hidden, full ones go last. */
     private void refresh() {
         String query = text(R.id.search).toLowerCase(Locale.ROOT);
         shown.clear();
         for (Models.Area a : areas) {
-            if (a.name.toLowerCase(Locale.ROOT).contains(query)) shown.add(a);
+            if (a.open && a.name.toLowerCase(Locale.ROOT).contains(query)) shown.add(a);
         }
         if (here != null) {
             Collections.sort(shown, (a, b) -> Float.compare(distance(a.lat, a.lng), distance(b.lat, b.lng)));
         }
+        Collections.sort(shown, (a, b) -> Boolean.compare(full(a), full(b)));
         adapter.clear();
         for (Models.Area a : shown) {
             String metres = here == null ? "Capacity " + a.capacity : String.format(Locale.ROOT, "%.0f m · about %.0f min walk",
                     distance(a.lat, a.lng), Math.max(1, distance(a.lat, a.lng) / 80));
-            adapter.add(CardAdapter.row(a.name, metres, a.open ? "Open" : "Closed"));
+            adapter.add(CardAdapter.row(a.name, metres, full(a) ? "Full" : "Open"));
         }
         if (map == null) return;
         map.clear();
         for (Models.Area a : areas) {
-            map.addMarker(new MarkerOptions().position(new LatLng(a.lat, a.lng)).title(a.name)
+            if (!a.open) continue;
+            boolean full = full(a);
+            map.addMarker(new MarkerOptions().position(new LatLng(a.lat, a.lng))
+                    .title(full ? a.name + " (Full)" : a.name)
+                    .alpha(full ? 0.4f : 1f)
                     .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_GREEN)));
         }
         for (Models.Report r : reports) {
@@ -236,6 +261,7 @@ public class MainActivity extends BaseActivity implements SensorEventListener {
     protected void onDestroy() {
         super.onDestroy();
         areasRef.removeEventListener(areasListener);
+        arrivalsRef.removeEventListener(arrivalsListener);
         reportsRef.removeEventListener(reportsListener);
         alertsRef.removeEventListener(alertsListener);
         connectedRef.removeEventListener(connectedListener);

@@ -23,6 +23,26 @@ public abstract class BaseActivity extends AppCompatActivity {
 
     interface LocationResult { void onLocation(Location location); }
 
+    /** People who checked in during the last 12 hours, from arrivals/{areaId}. */
+    static int headCount(com.google.firebase.database.DataSnapshot arrivals) {
+        int count = 0;
+        for (com.google.firebase.database.DataSnapshot person : arrivals.getChildren()) {
+            if (isRecent(person)) count++;
+        }
+        return count;
+    }
+
+    static boolean isRecent(com.google.firebase.database.DataSnapshot person) {
+        Long time = person.getValue(Long.class);
+        return time != null && time > System.currentTimeMillis() - 12 * 60 * 60 * 1000L;
+    }
+
+    /** Full for this user: no space left and they are not already counted. */
+    boolean isFull(Models.Area area, com.google.firebase.database.DataSnapshot arrivals) {
+        return area.capacity > 0 && arrivals != null && headCount(arrivals) >= area.capacity
+                && !isRecent(arrivals.child(uid()));
+    }
+
     protected String uid() {
         return FirebaseAuth.getInstance().getUid();
     }

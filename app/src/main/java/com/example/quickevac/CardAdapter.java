@@ -35,7 +35,7 @@ public class CardAdapter extends ArrayAdapter<String> {
 
     static void paint(TextView badge, String label) {
         int back = 0xFFDDEBDD, front = 0xFF1E5B2A;
-        if (label.equals("High") || label.equals("Closed") || label.equals("SOS")) {
+        if (label.equals("High") || label.equals("Closed") || label.equals("Full") || label.equals("SOS")) {
             back = 0xFFFBE0D8;
             front = 0xFF9B2C12;
         } else if (label.equals("Medium")) {
