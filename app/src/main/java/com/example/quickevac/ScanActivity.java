@@ -1,6 +1,7 @@
 package com.example.quickevac;
 
 import android.Manifest;
+import android.location.Location;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -19,13 +20,14 @@ import java.util.List;
 /** Scans the QR code at an assembly area and records a check-in. */
 public class ScanActivity extends BaseActivity {
     static final String PREFIX = "QUICKEVAC:";
+    private static final float MAX_METRES = 50;
 
     private BarcodeView camera;
     private boolean torch, scanned;
 
-    private final ActivityResultLauncher<String> permission = registerForActivityResult(
-            new ActivityResultContracts.RequestPermission(), ok -> {
-                if (ok) camera.resume();
+    private final ActivityResultLauncher<String[]> permissions = registerForActivityResult(
+            new ActivityResultContracts.RequestMultiplePermissions(), result -> {
+                if (has(Manifest.permission.CAMERA)) camera.resume();
                 else toast("Camera permission is needed to scan");
             });
 
@@ -48,7 +50,10 @@ public class ScanActivity extends BaseActivity {
             finish();
         });
         listen();
-        if (!has(Manifest.permission.CAMERA)) permission.launch(Manifest.permission.CAMERA);
+        if (!has(Manifest.permission.CAMERA) || !has(Manifest.permission.ACCESS_FINE_LOCATION)) {
+            permissions.launch(new String[]{Manifest.permission.CAMERA,
+                    Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION});
+        }
     }
 
     private void listen() {
@@ -93,15 +98,34 @@ public class ScanActivity extends BaseActivity {
             } else if (!area.open) {
                 retry(area.name + " is closed. Go to another assembly area.");
             } else {
-                db("arrivals").child(area.id).get().addOnCompleteListener(task -> {
-                    if (task.isSuccessful() && isFull(area, task.getResult())) {
-                        retry(area.name + " is full. Go to another assembly area.");
-                    } else {
-                        checkIn(area);
-                    }
-                });
+                checkDistance(area);
             }
         }).addOnFailureListener(e -> retry(e.getMessage()));
+    }
+
+    /** Check-in is only allowed within 50 m of the assembly area. */
+    private void checkDistance(Models.Area area) {
+        toast("Checking your location…");
+        withLocation(here -> {
+            if (here == null) {
+                retry("Location not found. Turn on GPS and allow precise location.");
+                return;
+            }
+            float[] metres = new float[1];
+            Location.distanceBetween(here.getLatitude(), here.getLongitude(), area.lat, area.lng, metres);
+            if (metres[0] > MAX_METRES) {
+                retry("You are " + Math.round(metres[0]) + " m from " + area.name
+                        + ". Move within 50 m to check in.");
+                return;
+            }
+            db("arrivals").child(area.id).get().addOnCompleteListener(task -> {
+                if (task.isSuccessful() && isFull(area, task.getResult())) {
+                    retry(area.name + " is full. Go to another assembly area.");
+                } else {
+                    checkIn(area);
+                }
+            });
+        });
     }
 
     private void checkIn(Models.Area area) {
